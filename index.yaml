@@ -3,6 +3,21 @@ entries:
   ghrunner-unibe:
   - apiVersion: v2
     appVersion: 1.16.0
+    created: "2026-12-11T09:28:42.865297952Z"
+    dependencies:
+    - alias: github
+      name: gha-runner-scale-set
+      repository: oci://ghcr.io/actions/actions-runner-controller-charts
+      version: 0.15.1
+    description: A Helm chart for Kubernetes
+    digest: bd1b590e4c1512f011f86234e12a396f8d42f26ef7fb846788d3f9fed38b04ca
+    name: ghrunner-unibe
+    type: application
+    urls:
+    - https://github.com/id-unibe-ch/cloud-azure-ghrunner-chart/releases/download/ghrunner-unibe-0.1.10/ghrunner-unibe-0.1.10.tgz
+    version: 0.1.10
+  - apiVersion: v2
+    appVersion: 1.16.0
     created: "2026-10-14T07:09:59.822381303Z"
     dependencies:
     - alias: github
@@ -151,4 +166,4 @@ entries:
     urls:
     - https://github.com/id-unibe-ch/cloud-azure-ghrunner-chart/releases/download/ghrunner-unibe-0.1.0/ghrunner-unibe-0.1.0.tgz
     version: 0.1.0
-generated: "2026-10-14T07:09:59.82243317Z"
+generated: "2026-12-11T09:28:42.865352383Z"
