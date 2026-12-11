@@ -25,3 +25,21 @@ runner. To bump it to a new release:
 5. Commit the changes and open a PR. Merging to `main` triggers the
    `Release Charts` workflow, which packages and publishes the new chart
    version automatically.
+
+## Runner image rotation
+
+The chart schedules `ghrunner-unibe-rotation` once per hour in each runner
+namespace (`runnerRotation.enabled` defaults to `true`). It removes at most the
+oldest online, idle EphemeralRunner belonging to this release's scale set.
+ARC replaces it to maintain the desired runner count, pulling the current image
+for mutable tags such as `main`. A runner running a job is not selected; ARC's
+finalizer also checks with GitHub before removing a runner if a job was assigned
+after selection. A short drop below `minRunners` is possible. Scale sets with
+no idle runners (including those with `minRunners: 0`) are skipped.
+
+Inspect `kubectl -n <runner-namespace> get cronjob <release>-rotation` and
+`kubectl -n <runner-namespace> get jobs`, or check
+`kubectl -n <runner-namespace> logs job/<rotation-job>` for rotation/skips and
+API errors. The CronJob is named `<release>-rotation`; set
+`runnerRotation.enabled: false` to disable it. Publish the new chart version
+before updating the consuming Flux HelmRelease to that version.
